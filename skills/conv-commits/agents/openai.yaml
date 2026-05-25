@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conv Commits"
+  short_description: "Make precise gitmoji conventional commits"
+  default_prompt: "Use $conv-commits to split the current Git changes into related commits with gitmoji and Conventional Commits messages."
