@@ -1,19 +1,19 @@
 ---
 name: conv-commits
-description: Create high-quality Git commits from all current repository changes using gitmoji shortcodes, Conventional Commits, and Git commit-message best practices. Use when the user asks Codex to commit, split commits, make conventional commits, use gitmoji, write comprehensive commit messages from git diff, or turn a dirty worktree into one or more precise commits.
+description: Create high-quality Git commits from current repository changes by splitting related file groups into small reviewable commits, using gitmoji shortcodes, Conventional Commits, and Git commit-message best practices. Use when the user asks Codex to commit, split commits, make conventional commits, use gitmoji, write comprehensive commit messages from git diff, or turn a dirty worktree into one or more precise commits.
 ---
 
 # Conv Commits
 
 ## Objective
 
-Turn the repository's current Git changes into one or more clean, reviewable commits. Preserve the user's rule:
+Turn the repository's current Git changes into small, clean, reviewable commits by splitting files and commits into the smallest possible logical units. Default to multiple commits when the diff contains distinct related file groups; do not put every changed file into one commit merely because the user asked to commit all files. Preserve the user's rule:
 
 ```text
 :gitmoji: <type>[(scope)][!]: <English imperative description>
 ```
 
-Group related files into the same commit and never mix unrelated changes. Write every commit message from the actual diff.
+Group related files into the same commit and never mix unrelated changes. A single commit is acceptable only when all staged files are required for one coherent change story. Write every commit message from the actual diff.
 
 ## Standards Baseline
 
@@ -34,10 +34,15 @@ Use these sources as the baseline when choosing structure:
    - Inspect untracked files directly before deciding whether they belong in a commit.
 
 2. Partition changes by purpose.
+   - Start from the assumption that a dirty worktree may need several commits, not one catch-all commit.
+   - Always split both files and commits into the smallest possible logical units of work to isolate changes and minimize the scope of impact.
    - Create one commit per coherent user-facing, build-facing, or maintenance purpose.
+   - Split by related file groups such as feature implementation, tests, documentation, dependency/config updates, generated assets, formatting-only changes, and tool metadata.
    - Group files together only when they are necessary to tell one truthful change story.
    - Split unrelated edits even if they are in nearby files.
    - If one file contains unrelated hunks, use `git add -p` or an equivalent precise staging method.
+   - If many files changed for one feature, still separate incidental docs/config/assets/formatting into their own commits when they can be reviewed independently.
+   - Use one commit for all files only when splitting would make the commits misleading, uncompilable, or harder to review; state that rationale in the final report.
    - Do not stage unrelated pre-existing local changes unless the user explicitly asks.
 
 3. Validate each proposed commit before committing.
