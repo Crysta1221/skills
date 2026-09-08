@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!-- Specimen only: passes self_check. Do not copy this file into arch/index.html. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Architecture Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    body {
+      font-family: 'Geist', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .frame {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <svg viewBox="0 0 1020 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-title arch-desc">
+      <title id="arch-title">Application System Architecture</title>
+      <desc id="arch-desc">Example grammar only: React and TanStack client, Hono API, data services, and a build pipeline. Replace zones and edges from the target codebase.</desc>
+
+      <defs>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.75"/>
+        </pattern>
+
+        <marker id="arrow-primary" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+        </marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#ea580c"/>
+        </marker>
+        <marker id="arrow-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+        </marker>
+
+        <filter id="card-shadow" x="-8%" y="-8%" width="120%" height="124%">
+          <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.04"/>
+        </filter>
+
+        <mask id="border-gap-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="1020" height="760">
+          <rect width="1020" height="760" fill="white"/>
+          <rect x="354" y="172" width="20" height="16" fill="black"/>
+          <rect x="454" y="172" width="20" height="16" fill="black"/>
+          <rect x="714" y="172" width="20" height="16" fill="black"/>
+          <rect x="754" y="172" width="20" height="16" fill="black"/>
+        </mask>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f8fafc"/>
+      <rect width="100%" height="100%" fill="url(#grid)"/>
+
+      <rect x="64" y="56" width="300" height="448" rx="14" fill="#087ea4" fill-opacity="0.04" stroke="none"/>
+      <rect x="464" y="56" width="260" height="448" rx="14" fill="#ea580c" fill-opacity="0.04" stroke="none"/>
+      <rect x="764" y="56" width="196" height="448" rx="14" fill="#0284c7" fill-opacity="0.04" stroke="none"/>
+      <rect x="64" y="574" width="896" height="144" rx="14" fill="#64748b" fill-opacity="0.03" stroke="none"/>
+
+      <g mask="url(#border-gap-mask)">
+        <rect x="64" y="56" width="300" height="448" rx="14" fill="none" stroke="#087ea4" stroke-width="1.2"/>
+        <rect x="464" y="56" width="260" height="448" rx="14" fill="none" stroke="#ea580c" stroke-width="1.2"/>
+        <rect x="764" y="56" width="196" height="448" rx="14" fill="none" stroke="#0284c7" stroke-width="1.2"/>
+        <rect x="64" y="574" width="896" height="144" rx="14" fill="none" stroke="#64748b" stroke-width="1.2"/>
+      </g>
+      <rect x="84" y="118" width="260" height="164" rx="12" fill="none" stroke="#087ea4" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <rect x="524" y="118" width="140" height="164" rx="12" fill="none" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+      <g transform="translate(76, 46)">
+        <rect x="0" y="0" width="141" height="22" rx="11" fill="#ffffff" stroke="#087ea4" stroke-width="1"/>
+        <image href="svgs/react.svg" x="8" y="4" width="14" height="14"/>
+        <text x="26" y="14" fill="#087ea4" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.06em" text-anchor="start">CLIENT APPLICATION</text>
+      </g>
+
+      <g transform="translate(476, 46)">
+        <rect x="0" y="0" width="147" height="22" rx="11" fill="#ffffff" stroke="#ea580c" stroke-width="1"/>
+        <image href="svgs/hono.svg" x="8" y="4" width="14" height="14"/>
+        <text x="26" y="14" fill="#c2410c" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.06em" text-anchor="start">EDGE RUNTIME · HONO</text>
+      </g>
+
+      <g transform="translate(776, 46)">
+        <rect x="0" y="0" width="123" height="22" rx="11" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+        <image href="svgs/cloudflare.svg" x="8" y="4" width="14" height="14"/>
+        <text x="26" y="14" fill="#0284c7" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.06em" text-anchor="start">DATA &amp; SERVICES</text>
+      </g>
+
+      <g transform="translate(76, 564)">
+        <rect x="0" y="0" width="135" height="22" rx="11" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+        <image href="svgs/bun.svg" x="8" y="4" width="14" height="14"/>
+        <text x="26" y="14" fill="#475569" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.06em" text-anchor="start">PROJECT TOOLCHAIN</text>
+      </g>
+
+      <g transform="translate(164, 108)">
+        <rect x="0" y="0" width="99" height="22" rx="11" fill="#ffffff" stroke="#087ea4" stroke-width="1" stroke-dasharray="4,3"/>
+        <image href="svgs/react.svg" x="8" y="4" width="14" height="14"/>
+        <text x="26" y="14" fill="#087ea4" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.06em" text-anchor="start">SPA RUNTIME</text>
+      </g>
+
+      <g transform="translate(544, 108)">
+        <rect x="0" y="0" width="99" height="22" rx="11" fill="#ffffff" stroke="#ea580c" stroke-width="1" stroke-dasharray="4,3"/>
+        <image href="svgs/hono.svg" x="8" y="4" width="14" height="14"/>
+        <text x="26" y="14" fill="#c2410c" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.06em" text-anchor="start">API RUNTIME</text>
+      </g>
+
+      <line x1="168" y1="180" x2="260" y2="180" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arrow-primary)"/>
+      <text x="214" y="171" fill="#2563eb" font-size="9.5" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle">routes</text>
+
+      <line x1="138" y1="344" x2="138" y2="286" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4" marker-end="url(#arrow-muted)"/>
+      <text x="130" y="318" fill="#64748b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">style</text>
+
+      <line x1="320" y1="180" x2="564" y2="180" stroke="#ea580c" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <text x="414" y="171" fill="#ea580c" font-size="9.5" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">fetch / rpc</text>
+
+      <line x1="594" y1="344" x2="594" y2="286" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4" marker-end="url(#arrow-muted)"/>
+      <text x="602" y="318" fill="#64748b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">schema</text>
+
+      <!-- 1-to-N: outer L-turns fillet (trunk does not continue); middle tap is a T so it stays square. Each head hits that card's side midpoint. -->
+      <line x1="624" y1="180" x2="800" y2="180" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="694" y="171" fill="#2563eb" font-size="9.5" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle">sql / kv</text>
+
+      <path d="M 800,145 Q 800,137 808,137 H 830" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-primary)"/>
+      <line x1="800" y1="145" x2="800" y2="373" stroke="#2563eb" stroke-width="1.2"/>
+      <line x1="800" y1="255" x2="830" y2="255" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-primary)"/>
+      <path d="M 800,373 Q 800,381 808,381 H 830" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-primary)"/>
+
+      <line x1="156" y1="626" x2="353" y2="626" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4" marker-end="url(#arrow-muted)"/>
+      <text x="254" y="617" fill="#64748b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">pkg</text>
+
+      <line x1="413" y1="626" x2="610" y2="626" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4" marker-end="url(#arrow-muted)"/>
+      <text x="511" y="617" fill="#64748b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">typecheck</text>
+
+      <line x1="670" y1="626" x2="867" y2="626" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4" marker-end="url(#arrow-muted)"/>
+      <text x="768" y="617" fill="#64748b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">bundle</text>
+
+      <!-- Deploy: solo 90° turns stay r=8; one arrow lands on EDGE RUNTIME bottom-center (zone x=464 w=260 → x=594, y=504). -->
+      <path d="M 897,596 V 556 Q 897,548 889,548 H 602 Q 594,548 594,540 V 504" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4" marker-end="url(#arrow-muted)"/>
+      <text x="745" y="539" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle">deploy</text>
+
+      <g transform="translate(108, 150)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/react.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">React 19</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">client UI</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(260, 150)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/tanstack.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">TanStack</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">router</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(108, 344)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/tailwindcss.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">Tailwind 4</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">styling</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(564, 150)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="1.8" filter="url(#card-shadow)"/>
+        <image href="svgs/hono.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">Hono</tspan>
+          <tspan x="30" dy="18" fill="#ea580c" font-size="9.5" font-family="'Geist Mono', monospace" font-weight="600">REST / RPC</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(564, 344)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/zod.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">Zod</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">validation</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(830, 107)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/postgresql.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">PostgreSQL</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">relational DB</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(830, 225)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/redis.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">Redis</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">cache / queue</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(830, 343)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/cloudflare.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">Cloudflare</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">workers / cdn</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(96, 596)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/bun.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">Bun</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">package mgr</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(353, 596)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/typescript.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">TypeScript</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">tsc check</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(610, 596)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/vite.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">Vite</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">bundler</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(867, 596)">
+        <rect x="0" y="0" width="60" height="60" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+        <image href="svgs/cloudflare.svg" x="14" y="14" width="32" height="32"/>
+        <text x="30" y="60" text-anchor="middle">
+          <tspan x="30" dy="18" fill="#0f172a" font-size="13" font-weight="600">Wrangler</tspan>
+          <tspan x="30" dy="18" fill="#64748b" font-size="9.5" font-family="'Geist Mono', monospace">edge deploy</tspan>
+        </text>
+      </g>
+
+    </svg>
+  </div>
+</body>
+</html>
